@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f6f4" />
-    <meta name="description" content="A private, personal diary in your browser." />
+    <meta name="description" content="Read personal diary entries and join the conversation." />
     <title>Daybook — Personal diary</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,7 +18,7 @@
         <a class="brand" href="#" aria-label="Daybook home"><span class="brand-mark">d</span><span>daybook</span></a>
         <button class="new-entry" id="new-entry"><span class="plus">+</span> New entry <span class="shortcut">N</span></button>
         <div class="nav-label">YOUR SPACE</div>
-        <button class="nav-item active" data-view="all"><span class="nav-icon">▤</span> All entries <span class="nav-count" id="entry-count">0</span></button>
+          <button class="nav-item active" data-view="all"><span class="nav-icon">▤</span> All entries <span class="nav-count" id="entry-count">0</span></button>
         <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span> Favorites</button>
         <button class="nav-item" data-view="drafts"><span class="nav-icon">◷</span> Drafts</button>
         <div class="nav-label tags-label">TAGS <button class="add-tag" id="add-tag" title="Add a tag">+</button></div>
@@ -27,7 +27,7 @@
           <button class="nav-item" id="export-all"><span class="nav-icon">⇩</span> Export diary</button>
           <button class="nav-item" id="import-trigger"><span class="nav-icon">⇧</span> Import backup</button>
           <input type="file" id="import-file" accept=".json,application/json" hidden />
-          <div class="privacy-note"><span class="privacy-dot"></span><span>Saved privately on this device</span></div>
+          <div class="privacy-note"><span class="privacy-dot"></span><span>Public reading · private writing</span></div>
         </div>
       </aside>
 
@@ -40,7 +40,7 @@
             <select class="setting-select theme-picker" id="theme-picker" aria-label="Background color theme"><option value="sage">Sage</option><option value="sand">Sand</option><option value="rose">Rose</option><option value="sky">Sky</option></select>
             <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search entries" aria-label="Search entries" /><kbd>⌘ K</kbd></label>
             <button class="icon-button" id="top-export" title="Export current entry" aria-label="Export current entry">↥</button>
-            <button class="avatar" id="account-button" aria-label="Account">D</button>
+            <button class="account-button" id="account-button" aria-label="Account">Sign in</button>
           </div>
         </header>
 
@@ -52,10 +52,9 @@
           </section>
 
           <section class="editor-panel" aria-label="Entry editor">
-            <div class="editor-topline"><button class="mobile-back" id="mobile-back" aria-label="Back to entries">← <span>Entries</span></button><span class="save-state"><i class="save-dot"></i><span id="save-status">Ready</span></span><div class="entry-actions"><button class="icon-button focus-toggle" id="focus-toggle" title="Focus mode" aria-label="Focus mode">⛶</button><button class="icon-button favorite-button" id="favorite-button" title="Add to favorites" aria-label="Add to favorites">♡</button><button class="icon-button" id="more-button" title="Entry options" aria-label="Entry options">···</button><div class="more-menu" id="more-menu"><button id="duplicate-entry">Duplicate entry</button><button id="delete-entry" class="danger">Delete entry</button></div></div></div>
+            <div class="editor-topline"><button class="mobile-back" id="mobile-back" aria-label="Back to entries">← <span>Entries</span></button><span class="save-state"><i class="save-dot"></i><span id="save-status">Ready</span></span><div class="entry-actions"><button class="publish-button" id="publish-entry" type="button">Publish</button><button class="icon-button focus-toggle" id="focus-toggle" title="Focus mode" aria-label="Focus mode">⛶</button><button class="icon-button favorite-button" id="favorite-button" title="Add to favorites" aria-label="Add to favorites">♡</button><button class="icon-button" id="more-button" title="Entry options" aria-label="Entry options">···</button><div class="more-menu" id="more-menu"><button id="duplicate-entry">Duplicate entry</button><button id="delete-entry" class="danger">Delete entry</button></div></div></div>
             <input id="entry-title" class="title-input" type="text" maxlength="140" placeholder="Untitled entry" aria-label="Entry title" />
             <div class="entry-meta"><span id="entry-date"></span><span class="meta-divider">·</span><span id="word-count">0 words</span><span class="meta-divider">·</span><span id="reading-time">1 min read</span></div>
-            <div class="mood-row"><span id="mood-label">Today feels</span><div class="mood-options" id="mood-options"><button type="button" data-mood="great" aria-label="Great" title="Great">😊</button><button type="button" data-mood="good" aria-label="Good" title="Good">🙂</button><button type="button" data-mood="okay" aria-label="Okay" title="Okay">😐</button><button type="button" data-mood="low" aria-label="Low" title="Low">😔</button><button type="button" data-mood="anxious" aria-label="Anxious" title="Anxious">😟</button></div></div>
             <div class="editor-toolbar" role="toolbar" aria-label="Text formatting">
               <button data-command="bold" title="Bold (Ctrl+B)"><b>B</b></button><button data-command="italic" title="Italic (Ctrl+I)"><i>I</i></button><button data-command="underline" title="Underline (Ctrl+U)"><u>U</u></button><button data-command="strikeThrough" title="Strikethrough"><s>S</s></button><span class="tool-separator"></span>
               <select id="block-format" aria-label="Text style"><option value="p">Paragraph</option><option value="h2">Heading</option><option value="h3">Subheading</option><option value="blockquote">Quote</option></select><span class="tool-separator"></span>
@@ -63,6 +62,12 @@
               <button id="link-button" title="Insert link">↗</button><button id="image-button" title="Insert image from URL">▧</button><button data-command="undo" title="Undo">↶</button><button data-command="redo" title="Redo">↷</button><button id="clear-format" title="Clear formatting">Tx</button><button id="prompt-button" title="Insert a writing prompt">✦</button>
             </div>
             <div class="editor-body" id="editor" contenteditable="true" role="textbox" aria-label="Entry body" aria-multiline="true" data-placeholder="Start writing..."></div>
+            <section class="comments-panel" id="comments-panel" aria-label="Comments">
+              <div class="comments-heading"><h2 id="comments-title">Comments</h2><span id="comment-count">0</span></div>
+              <div class="comments-list" id="comments-list"></div>
+              <div class="comment-signin" id="comment-signin" hidden><span id="comment-signin-copy">Sign in to leave a comment.</span><button type="button" class="text-button" id="comment-signin-button">Sign in</button></div>
+              <form class="comment-form" id="comment-form" hidden><input id="comment-name" maxlength="40" placeholder="Display name" aria-label="Display name" required /><textarea id="comment-body" maxlength="1000" rows="2" placeholder="Write a comment…" aria-label="Write a comment" required></textarea><div class="comment-form-footer"><span id="comment-limit">Up to 1,000 characters</span><button class="comment-submit" type="submit" id="comment-submit">Post comment <span>↗</span></button></div></form>
+            </section>
             <div class="bgm-row"><span class="bgm-icon">♫</span><label for="bgm-url" id="bgm-label">BGM</label><input id="bgm-url" type="url" placeholder="Paste an audio file URL" aria-label="Background music URL" /><span class="bgm-hint" id="bgm-hint">MP3, WAV or OGG link</span><audio id="bgm-player" controls loop hidden></audio></div>
             <div class="editor-footer"><div class="tag-editor"><span class="tag-prefix">#</span><input id="tag-input" placeholder="Add tags" aria-label="Add tags" /><div class="entry-tags" id="entry-tags"></div></div><div class="footer-hint"><span>Autosaved</span><span class="hint-dot">·</span><span>Only you can see this</span></div></div>
           </section>
@@ -70,7 +75,7 @@
       </main>
     </div>
     <section class="auth-overlay" id="auth-gate" hidden>
-      <div class="auth-card"><span class="brand-mark">d</span><h2 id="auth-title">Sign in to Daybook</h2><p id="auth-description">Your diary is private to your account.</p><form id="sign-in-form"><label for="auth-email" id="auth-email-label">Email address</label><input id="auth-email" type="email" value="ptp2709@gmail.com" autocomplete="email" required /><button class="new-entry" id="auth-submit" type="submit">Email me a sign-in link</button></form><p class="auth-status" id="auth-status" role="status"></p></div>
+      <div class="auth-card"><span class="brand-mark">d</span><button class="auth-close" id="auth-close" type="button" aria-label="Close sign in">×</button><h2 id="auth-title">Sign in to Daybook</h2><p id="auth-description">Sign in to comment. Only the owner can publish entries.</p><form id="sign-in-form"><label for="auth-email" id="auth-email-label">Email address</label><input id="auth-email" type="email" autocomplete="email" required /><button class="new-entry" id="auth-submit" type="submit">Email me a sign-in link</button></form><p class="auth-status" id="auth-status" role="status"></p></div>
     </section>
     <div class="toast" id="toast" role="status"></div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
