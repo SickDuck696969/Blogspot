@@ -20,7 +20,7 @@ Keep the GitHub repository private. The app's Supabase anon/publishable key is p
 1. Create a Supabase project.
 2. Open [`supabase/schema.sql`](supabase/schema.sql), copy its contents, paste them into Supabase **SQL Editor**, and click **Run**. Do not paste the filename.
 3. In Supabase **Authentication → Users**, invite `ptp2709@gmail.com`. Disable public sign-ups under the email provider settings.
-4. In Supabase, click **Connect** to copy the Project URL and publishable key. They are also in **Project Settings → API Keys**. Open [`config.js`](config.js) and replace its empty values:
+4. In Supabase, click **Connect** to copy the Project URL and publishable key. They are also in **Project Settings → API Keys**. Use the Project URL (`https://<project-ref>.supabase.co`), not the Supabase dashboard address (`https://supabase.com/dashboard/...`). Open [`config.js`](config.js) and replace its empty values:
 
    ```js
    window.DAYBOOK_CONFIG = {
